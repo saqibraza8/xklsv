@@ -1,0 +1,34 @@
+/* Article page styles (scoped) */
+:host{display:block;padding:18px}
+.article-page{max-width:900px;margin:0 auto}
+.excerpt{color:#374151;margin-bottom:18px}
+.article-body{color:#111;line-height:1.7;margin-bottom:18px}
+
+/* hero image above article title */
+.article-hero{max-width:100%;margin:0 auto 18px;overflow:hidden;border-radius:6px}
+.article-hero img{width:100%;height:360px;object-fit:cover;display:block}
+@media(max-width:720px){ .article-hero img{height:220px} }
+
+.comments{margin-top:28px}
+.comment-form{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.cf-avatar{width:40px;height:40px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:700;color:#334155;margin-right:12px}
+.cf-body{flex:1; max-width: 460px; width: calc(100% - 22px)}
+.cf-body textarea{width:100%;min-height:56px;padding:10px;border-radius:12px;border:1px solid #e6e9ee}
+.cf-actions{display:flex;align-items:center;gap:12px;margin-top:8px}
+.cf-author{border:1px solid #e6e9ee;padding:8px 10px;border-radius:18px}
+.cf-post{background:#0a66c2;color:white;border:0;padding:8px 14px;border-radius:18px}
+
+.comment-list{list-style:none;padding:0;margin:0}
+.comment{display:flex;gap:12px;padding:12px 0;border-top:1px solid #f1f5f9}
+.avatar{width:40px;height:40px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0f172a}
+.comment-main{flex:1}
+.comment-head{display:flex;justify-content:space-between;align-items:start}
+.author-left{display:flex;align-items:center;gap:8px}
+.meta{color:#6b7280;font-size:12px;margin-left:6px}
+.comment-body{margin:6px 0 8px;color:#111;font-size:14px}
+.comment-actions{display:flex;gap:12px;align-items:center;color:#6b7280;font-size:13px}
+.comment-actions button{background:transparent;border:0;color:inherit;cursor:pointer;padding:6px;border-radius:6px}
+.replies{list-style:none;padding-left:52px;margin-top:8px}
+.reply .comment{padding:8px 0;border-top:0}
+
+@media(max-width:720px){ .avatar, .cf-avatar{width:36px;height:36px} }

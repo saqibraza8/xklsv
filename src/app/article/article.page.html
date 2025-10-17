@@ -1,0 +1,104 @@
+<div style="padding: 0px !important; margin-top: -18px;" class="article-page container">
+  <!-- Stocks bar (same as homepage) -->
+  <div class="stocks-bar">
+    <div class="stocks-inner">
+      <div class="tick-wrapper">
+        <span class="tick-chip">S&P 500 <strong>6,629.07</strong> <span class="neg">▼0.63%</span></span>
+        <span class="tick-chip">Nasdaq <strong>22,562.54</strong> <span class="neg">▼0.47%</span></span>
+        <span class="tick-chip">Crude Oil <strong>56.86</strong> <span class="neg">▼1.04%</span></span>
+        <span class="tick-chip">US 10 Yr <strong>3.96</strong> <span class="muted">▲0.00%</span></span>
+        <span class="tick-chip">FTSE 100 <strong>7,456.32</strong> <span class="neg">▼0.28%</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weather bar (same as homepage) -->
+  <div class="weather-bar">
+    <div class="weather-inner">
+      <span class="city">New York 72°F • Sunny</span>
+      <span class="city">London 55°F • Cloudy</span>
+      <span class="city">Tokyo 67°F • Partly Cloudy</span>
+    </div>
+  </div>
+
+  <!-- full masthead (dark) like homepage; nav layer removed -->
+  <header class="site-header masthead dark article-mast">
+    <div class="mast-left">
+      <div class="logo">XKLSV.news</div>
+    </div>
+
+    <div class="mast-center auth-center">
+      <button class="subscribe">Subscribe</button>
+    </div>
+
+    <div class="mast-right">
+      <div class="utility">
+        <input class="search" placeholder="Search" aria-label="Search site" />
+        <button id="hamb-toggle" class="hamb" (click)="toggleMobile()" aria-label="Toggle menu" [attr.aria-expanded]="mobileOpen" aria-controls="main-nav">☰</button>
+      </div>
+    </div>
+
+    <div *ngIf="mobileOpen" class="overlay" (click)="toggleMobile()" tabindex="-1" aria-hidden="true"></div>
+  </header>
+
+  <!-- Back to main page link below header (matches previous layout) -->
+  <div class="back-link" style="max-width:var(--max-width);margin:12px auto;padding:0 18px;">
+    <a [routerLink]="['/']">← Back to main page</a>
+  </div>
+  <h1>{{ article?.title || 'Article title' }}</h1>
+
+  <figure class="article-hero" *ngIf="article?.image">
+    <img [src]="article.image" [alt]="article?.title || 'Article image'" loading="lazy" />
+  </figure>
+  <p *ngIf="article" class="excerpt">{{ article.excerpt }}</p>
+
+  <article class="article-body">
+    <p *ngIf="article" [innerHTML]="article.content"></p>
+  </article>
+
+  <section class="comments">
+    <form (ngSubmit)="postComment()" class="comment-form">
+      <div class="cf-body">
+        <textarea name="text" [(ngModel)]="newCommentText" placeholder="Add a comment..." required></textarea>
+        <div class="cf-actions">
+          <!-- <input name="author" [(ngModel)]="newCommentAuthor" placeholder="Your name" class="cf-author" /> -->
+          <!-- <div style="flex:1"></div> -->
+          <button type="submit" class="cf-post">Comment</button>
+        </div>
+      </div>
+    </form>
+
+    <ul class="comment-list">
+      <li *ngFor="let c of rootComments" class="comment">
+        <div class="avatar">{{ getInitials(c.author) }}</div>
+        <div class="comment-main">
+          <div class="comment-head">
+              <div class="author-left"><strong>{{ c.author }}</strong><span class="meta">· {{ c.createdAt | date:'short' }}</span></div>
+          </div>
+          <div class="comment-body">{{ c.text }}</div>
+          <div class="comment-actions">
+            <button (click)="toggleLike(c.id)">👍 {{ likes[c.id] || 0 }}</button>
+            <button (click)="toggleReply(c.id)">Reply</button>
+          </div>
+
+          <div class="reply-box" *ngIf="replyOpen[c.id]">
+            <input [(ngModel)]="replyText[c.id]" placeholder="Add a reply..." />
+            <div class="reply-actions"><button (click)="postReply(c.id)">Reply</button></div>
+          </div>
+
+          <ul class="replies" *ngIf="childComments[c.id]?.length">
+            <li *ngFor="let r of childComments[c.id]" class="comment reply">
+              <div class="avatar">{{ getInitials(r.author) }}</div>
+              <div class="comment-main">
+                <div class="comment-head" style="align-items: start !important;"><div class="author-left"><strong>{{ r.author }}</strong><span class="meta">· {{ r.createdAt | date:'short' }}</span></div></div>
+                <div class="comment-body">{{ r.text }}</div>
+                <div class="comment-actions"><button (click)="toggleLike(r.id)">👍 {{ likes[r.id] || 0 }}</button></div>
+              </div>
+            </li>
+          </ul>
+
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>

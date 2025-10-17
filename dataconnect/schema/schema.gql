@@ -1,0 +1,61 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  bio: String
+  profilePictureUrl: String
+}
+
+type Blog @table {
+  title: String!
+  urlSlug: String!
+  createdAt: Timestamp!
+  description: String
+  headerImageUrl: String
+  owner: User
+}
+
+type Post @table {
+  title: String!
+  content: String!
+  status: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  publishedAt: Timestamp
+  excerpt: String
+  featuredImageUrl: String
+  blog: Blog
+  author: User
+}
+
+type Tag @table {
+  name: String!
+}
+
+type Category @table {
+  name: String!
+}
+
+type PostTag @table(key: ["post", "tag"]) {
+  post: Post!
+  tag: Tag!
+}
+
+type PostCategory @table(key: ["post", "category"]) {
+  post: Post!
+  category: Category!
+}
+
+type Comment @table {
+  content: String!
+  createdAt: Timestamp!
+  authorName: String
+  authorEmail: String
+  post: Post
+  author: User
+}
+
+type Follow @table(key: ["follower", "followed"]) {
+  follower: User!
+  followed: User!
+}

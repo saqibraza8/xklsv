@@ -1,0 +1,21 @@
+mutation CreateBlog($title: String!, $urlSlug: String!, $description: String, $headerImageUrl: String) @auth(level: USER) {
+  blog_insert(data: {title: $title, urlSlug: $urlSlug, description: $description, headerImageUrl: $headerImageUrl, createdAt_expr: "request.time", ownerId_expr: "auth.uid"})
+}
+
+query ListPostsByBlog($blogId: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  posts(where: {blogId: {eq: $blogId}}) {
+    id
+    title
+    content
+    createdAt
+    updatedAt
+  }
+}
+
+mutation UpdatePost($id: UUID!, $title: String, $content: String, $excerpt: String, $featuredImageUrl: String, $publishedAt: Timestamp, $status: String) @auth(level: USER) {
+  post_update(key: {id: $id}, data: {title: $title, content: $content, excerpt: $excerpt, featuredImageUrl: $featuredImageUrl, publishedAt: $publishedAt, status: $status, updatedAt_expr: "request.time"})
+}
+
+mutation DeleteComment($id: UUID!) @auth(level: USER) {
+  comment_delete(key: {id: $id})
+}
